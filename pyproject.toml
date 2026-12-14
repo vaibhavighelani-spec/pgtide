@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgtide"
+version = "0.1.0"
+description = "Exactly-once change data capture from Postgres into a Parquet lake"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Vaibhavi Thakker" }]
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg2-binary>=2.9",
+    "pyarrow>=15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pgtide = "pgtide.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs a Postgres server (set PGTIDE_TEST_DSN)"]
